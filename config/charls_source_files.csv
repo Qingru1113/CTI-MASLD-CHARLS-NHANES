@@ -1,0 +1,8 @@
+file,role,key_columns,source_note
+charls.csv,主表（基线血样与问卷）,id;communityID,完整版 12845+ / 12836
+weight.csv,2011 血样权重,ID;householdID;communityID;bio_weight2;iyear;imonth,W_COLS 6 列；bio_weight2 单支
+PSU.csv,PSU 与分层,communityID;province_eng;urban_nbs;areatype,P_COLS 4 列；用 _eng 避开中文乱码
+H_CHARLS_D_Data.csv,Harmonized D 四波访谈年月,ID;ID_w1;r1iwy…r4iwm;r1iwstat…r4iwstat,H_COLS 12 列；匹配率 <0.99 即 stop
+Sample_Infor.csv,2020 波逐人实际访谈年月与 died,ID;householdID;communityID;died;crosssection;iyear;imonth,S_COLS 7 列
+Demographic_Background.csv,人口学背景,—,上游写出，见 12841
+Exit_Module.csv,退出问卷,—,报告死亡年月不进入正式变量（12855）

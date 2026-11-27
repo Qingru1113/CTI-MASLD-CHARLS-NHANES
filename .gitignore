@@ -1,0 +1,14 @@
+# Individual-level and derived data are never committed
+*.rds
+*.RData
+*.Rhistory
+*.xlsx
+*.xpt
+*.XPT
+!config/*.csv
+output/
+reproducibility_check.txt
+data/
+.Rproj.user
+renv/library/
+.DS_Store

@@ -1,0 +1,10 @@
+# Normalise line endings so Windows CRLF does not create whole-file diffs
+* text=auto
+
+*.R    text eol=lf
+*.Rmd  text eol=lf
+*.md   text eol=lf
+*.csv  text eol=lf
+*.cff  text eol=lf
+*.yml  text eol=lf
+*.sh   text eol=lf

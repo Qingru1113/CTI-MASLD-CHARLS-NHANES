@@ -1,0 +1,6 @@
+script,input_files,output_files,review_status,final_table,opinion
+R/sensitivity/01_charls_vai_replace.R,CHARLS_main_cohort_for_VAI_sensitivity.rds; CHARLS_sensitivity_manifest.rds,12 指标 Cox 结果 / sens_audit,FINAL,替换定义敏感性表,comment 6; comment 3; minor comment 3
+R/sensitivity/02_heterogeneity_meta.R,CHARLS_estimates_for_meta.csv; NHANES_estimates_for_meta.csv,heterogeneity_*.csv; heterogeneity_forest_data.csv; 12 张森林图; 桥接表; S4 power,FINAL,Table S44,comment 6(d); comment 13(d)
+R/sensitivity/03_nhanes_exclude2y.R,cohort_imputed_single.rds / NHANES_MASLD_CTI_cohort.rds,Sensitivity_Exclude2yr_*.xlsx (24+1),FINAL,排除 2 年敏感性表,comment 3; minor comment 3
+R/sensitivity/04_nhanes_hsi_vai_replace.R,NHANES_step3_after_liver_excl,sens_nhanes_hsi.csv; sens_nhanes_vai.csv; 2 个 rds,FINAL,替换定义敏感性表,comment 1; comment 3
+R/sensitivity/05_charls_exclude2y.R,CHARLS_exclude2y_cohort.rds; CHARLS_exclude2y_manifest.rds,12 个 xlsx + CTI_Cox_Results_AllCause_weighted.xlsx/csv + audit csv,FINAL,排除 2 年敏感性表,comment 3(D); comment 4

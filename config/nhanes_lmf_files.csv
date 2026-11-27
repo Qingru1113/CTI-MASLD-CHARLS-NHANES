@@ -1,0 +1,11 @@
+cycle,lmf_filename,note
+1999-2000,NHANES_1999_2000_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2001-2002,NHANES_2001_2002_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2003-2004,NHANES_2003_2004_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2005-2006,NHANES_2005_2006_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2007-2008,NHANES_2007_2008_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2009-2010,NHANES_2009_2010_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2011-2012,NHANES_2011_2012_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2013-2014,NHANES_2013_2014_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2015-2016,NHANES_2015_2016_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/
+2017-2018,NHANES_2017_2018_MORT_2019_PUBLIC.dat,one fixed-width file per NHANES cycle; place unchanged in CTI_DATA_DIR/nhanes/

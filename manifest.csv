@@ -1,0 +1,38 @@
+script,reviewer_requirement,cohort,status,output_note
+R/00_common.R,Shared definitions / Survey design / Index construction,both,FINAL,"paths, seeds, CTI and TyG conventions, robust-SE helpers"
+R/nhanes/01_import_xpt.R,Data import,NHANES,FINAL,8 cycles; 2011-2014 read for completeness but excluded (CRP not released)
+R/nhanes/02_mortality_lmf.R,Outcome coding,NHANES,FINAL,ten cycle-specific 2019 public-use LMF .dat files; fixed-width columns; early fail if no file present (see config/nhanes_lmf_files.csv)
+R/nhanes/03_merge_base.R,Data import,NHANES,FINAL,SEQN merge
+R/nhanes/04_missing_codes.R,Data cleaning,NHANES,FINAL,7/77/99 recoding
+R/nhanes/05_exclusions_covars.R,Case definition,NHANES,FINAL,"alcohol, viral hepatitis, other liver disease, pregnancy"
+R/nhanes/06_casedef_indices_outcome.R,Case definition / Index construction / Outcome coding,NHANES,FINAL,US-FLI>=30 + >=1 CMRF; CTI + 11 derivatives; mortality outcomes
+R/nhanes/07_quartiles.R,Index construction,NHANES,FINAL,cohort-specific quartiles
+R/nhanes/08_weights_impute.R,Survey design / Imputation,NHANES,FINAL,"WTSAF4YR x 2/8, WTSAF2YR x 1/8; mice m=5, maxit=20, seed 12345"
+R/nhanes/09_rubin_primary_cox.R,Imputation / Primary analysis,NHANES,FINAL,Rubin pooling; design-based robust SE
+R/nhanes/10_tables_km.R,Descriptive / Survival,NHANES,FINAL,"Tables 1/2, weighted S(t), H(t), unweighted numbers at risk"
+R/nhanes/11_subgroup_interaction.R,Interaction,NHANES,FINAL,288 tests; design-based joint Wald; BH
+R/nhanes/12_prediction_eval.R,Prediction evaluation,NHANES,FINAL,"IPCW time-dependent AUC, calibration, Brier, net benefit, paired bootstrap"
+R/nhanes/13_competing_risk_calibration.R,Prediction evaluation,NHANES,FINAL,"Aalen-Johansen CIF, Fine-Gray, un-winsorised rebuild; build12() returns z explicitly"
+R/charls/01_raw_data_build.R,Data import / Survey design / Outcome coding,CHARLS,FINAL,7 public CSVs; 12-digit ID; COMM7/STRATA; bio_weight2; wave-specific dates
+R/charls/02_codebook.R,Data import,CHARLS,FINAL,91 raw-column to analytic-name mappings
+R/charls/03_casedef_winsor.R,Case definition / Index construction,CHARLS,FINAL,TyG-WC 775/570 + >=1 CMRF; 1%/99% winsorisation; 12 indices
+R/charls/04_baseline_tables.R,Descriptive,CHARLS,FINAL,baseline characteristics (descriptive only)
+R/charls/05_bloodweight.R,Survey design,CHARLS,FINAL,official bloodweight; 5295/589 domain audit
+R/charls/06_statuscode_followup.R,Outcome coding,CHARLS,FINAL,^5/^6 status codes; integer STRATA; lock_time()
+R/charls/07_full_distribution.R,Index construction / Sensitivity,CHARLS,FINAL,Table S5: un-winsorised full-distribution rebuild
+R/charls/08_primary_cox.R,Primary analysis,CHARLS,FINAL,5295/589 complete-case survey-weighted Cox
+R/charls/09_subgroup.R,Interaction,CHARLS,FINAL,12 x 12 subgroups; design-based Wald
+R/charls/10_prediction_eval.R,Prediction evaluation,CHARLS,FINAL,6 nested models; T0=8y; stratum-PSU paired bootstrap B=300
+R/charls/11_frozen_rule.R,Prediction evaluation,CHARLS,FINAL,frozen rule evaluated without recalibration
+R/charls/12_exploratory.R,Exploratory,CHARLS,EXPLORATORY,"RCS, segmented models, biomarker statistical decomposition"
+R/sensitivity/01_charls_vai_replace.R,Sensitivity,CHARLS,FINAL,VAI>=2 alternative case definition
+R/sensitivity/02_heterogeneity_meta.R,Heterogeneity / Table S44,both,FINAL,"REML, HKSJ(k=2), prediction interval, common raw-unit Delta, bridge table"
+R/sensitivity/03_nhanes_exclude2y.R,Sensitivity,NHANES,FINAL,exclude deaths within 2 years; 12 indices x 2 outcomes
+R/sensitivity/04_nhanes_hsi_vai_replace.R,Sensitivity,NHANES,FINAL,HSI>36 / VAI>=2; 12-index version; design-based robust CI
+R/sensitivity/05_charls_exclude2y.R,Sensitivity,CHARLS,FINAL,exclude deaths within 2 years; full frame 5453/610; no imputation
+checks.R,Reproducibility,both,FINAL,algebraic and published-domain assertions
+docs/METHODS_MAP.md,Documentation,both,FINAL,six reviewer requirements -> script -> manuscript table
+docs/VERSION_HISTORY.md,Documentation,both,FINAL,version changes in neutral language
+docs/RELEASE_AUDIT.md,Documentation,both,FINAL,machine-checked release audit
+config/,Configuration,both,FINAL,"paths, cycle map, 440-row XPT manifest, codebook, design, inputs"
+config/nhanes_lmf_files.csv,Data import / Outcome coding,NHANES,FINAL,"ten expected 2019 public-use LMF filenames, one per cycle"

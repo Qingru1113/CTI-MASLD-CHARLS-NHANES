@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Analytic code: CTI and adiposity-derived indices for mortality in MASLD"
+message: "Cite this repository alongside the published article."
+type: software
+authors:
+  - name: "CTI-MASLD analytic code contributors"
+version: "1.0.0"
+license: MIT
+repository-code: "<<REPOSITORY_URL>>"
+abstract: >-
+  Frozen R scripts reconstructing the NHANES and CHARLS analytic cohorts,
+  CTI and 11 adiposity-derived indices, survey-weighted Cox models,
+  prediction evaluation, sensitivity analyses and two-cohort heterogeneity.
