@@ -3878,7 +3878,7 @@ cat("死亡事件数:", sum(charls$all_cause_mortality, na.rm=TRUE), "\n\n")
 #
 # ★★ 硬性不改：
 #   · 代码里 500 bootstrap 不动
-#   · 回复信里 1000 bootstrap 不动（见随附说明的「500 / 1000 共存口径」）
+#   · 全稿统一 500 nonparametric bootstrap replicates。
 #   · NHANES 侧不重算
 #
 # ===================== 用法 A（推荐，原脚本一行注入）=====================
@@ -4261,7 +4261,7 @@ cat("\n把这两个文件发给我，我会帮你自动筛选进入 Stage 3 的�
 #   covars 8 项 / get_bio_var() 映射 / pre_check / time_var 与 stat_var 名称
 #   输出 CHARLS_Table_S9_Mediation_500boots.xlsx 与 .csv
 #
-# 回复信 1000 boots 不动；本节代码 500 boots 不动。
+# 全稿统一 500 nonparametric bootstrap replicates（公开代码、回复信、正文与输出文件名一致）。
 ###############################################################################
 
 # ---------- 0. 加载包 ----------
@@ -4317,7 +4317,8 @@ cat("S8 未显著中介:",
     paste(as.character(s8$Biomarker[is.na(s8$FDR_num) | s8$FDR_num >= 0.05]),
           collapse = ", "), "\n")
 ## bmi 本次 P=0.0495 但 FDR=0.0771，按 FDR 规则正确排除；
-## 这里再加一道保险，防止含 BMI 指数被当作中介(algebraic coupling with BMI-containing indices)
+## 与投稿时实现逐项一致；本次 bmi 的 FDR = 0.0771 未达阈值，该分支不触发。
+## （共享成分的说明整体放在解读层，不写在筛选层）
 if ("bmi" %in% base_meds) {
   cat("[共线排除] bmi 从基础集合移除\n")
   base_meds <- setdiff(base_meds, "bmi")
@@ -4394,14 +4395,16 @@ audit$S7_FDR <- mapply(fdr_of, audit$Exposure, audit$Biomarker)
 audit$Source <- ifelse(audit$Biomarker %in% base_meds,
                        "Stage2_FDR_lt_0.05",
                        paste0("Stage1_exception_", audit$Exposure))
-write.csv(audit, "CHARLS_Table_S9_screening_audit.csv", rowNames = FALSE)
-## ---- 从 write.csv(audit, ...) 报错处续跑；med_comb 已在内存中 ----
+utils::write.csv(audit, "CHARLS_Table_S9_screening_audit.csv", row.names = FALSE)
+## 兼容旧续跑分支：audit 内容与上方一致，保留供逐项核对。
+## write.csv 用 row.names；openxlsx::write.xlsx 才是 rowNames，两者不要混用。
 audit <- med_comb
 audit$S8_FDR <- s8$FDR_num[match(audit$Biomarker, s8$Biomarker)]
 audit$S7_FDR <- as.numeric(mapply(fdr_of, audit$Exposure, audit$Biomarker))
 audit$Source <- ifelse(audit$Biomarker %in% base_meds,
                        "Stage2_FDR_lt_0.05",
                        paste0("Stage1_exception_", audit$Exposure))
+utils::write.csv(audit, "CHARLS_Table_S9_screening_audit.csv", row.names = FALSE)
 cat("[筛选审计] 已写出", nrow(audit), "行 |",
     sum(audit$Source == "Stage2_FDR_lt_0.05"), "条来自 S8 +",
     sum(audit$Source != "Stage2_FDR_lt_0.05"), "条例外配对\n")

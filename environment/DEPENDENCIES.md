@@ -14,7 +14,7 @@ resulting `renv.lock`; a lock file is not fabricated in this repository.
 | mice | NHANES multiple imputation (m = 5) and Rubin pooling |
 | meta | `metagen` (REML) for the two-cohort heterogeneity analysis |
 | writexl | supplementary xlsx outputs |
-| ggplot2 | curves and forest plots |
+| ggplot2 | curves |
 | rms, jstable | restricted cubic splines and subgroup displays (exploratory) |
 | mediation | biomarker statistical decomposition (exploratory) |
 | cmprsk | Fine–Gray subdistribution hazard |

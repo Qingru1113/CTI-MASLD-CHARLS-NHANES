@@ -9,7 +9,7 @@ environment and cannot be supplied here:
    missing, `R/nhanes/02_mortality_lmf.R` stops immediately with the expected
    filenames instead of producing an empty `death` object.
 
-1. Fill `<<REPOSITORY_URL>>`, `<<COMMIT_HASH>>` and `<<ZENODO_DOI>>` in
+1. Repository URL and commit hash are filled in DATA_AVAILABILITY.md, docs/METHODS_MAP.md and CITATION.cff. Add the Zenodo DOI to those files after archiving, then commit, push and tag v1.0.0.
    `DATA_AVAILABILITY.md`, `docs/METHODS_MAP.md` and `CITATION.cff`.
 2. Run `Rscript run_all.R` once with `CTI_DATA_DIR` pointing at the public
    source files, confirm `checks.R` reports no failures, then

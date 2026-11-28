@@ -675,19 +675,34 @@ foot <- c(
   "calibration and net benefit are evaluated at the fixed T0 horizon; these are not",
   "directly comparable time scales.",
   "",
-  "Balanced interpretation. Differences in C-index were small (no more than 0.005,",
-  "including the increment of approximately 0.004 previously highlighted) and do not by",
-  "themselves establish clinically useful improvement. Confidence intervals for the",
-  "differences crossed zero for most comparisons. Standalone discrimination was modest",
-  "(time-dependent AUCs of approximately 0.56-0.59 at 36, 60 and 120 months in NHANES;",
-  "the corresponding standalone AUCs in the Abstract are separate estimands and must not",
-  "be compared directly). Integrated discrimination improvement was negative for several",
-  "indices, and the ranking of indices differed across C-index, NRI, IDI and net benefit;",
-  "no single index was consistently superior. Continuous NRI reflects small shifts in",
-  "predicted risk and does not imply that individuals crossed a clinically meaningful",
-  "'borderline zone'; that interpretation has been removed. Net benefit at plausible",
-  "thresholds was close to that of the base model and did not demonstrate a consistent",
-  "advantage over treat-all or treat-none strategies.",
+  "Balanced interpretation. Relative to the model already containing CTI, the largest",
+  "difference in C-index was 0.0022 for Base + CTI-ABSI (95% CI -0.0002 to 0.0043);",
+  "all differences in Brier score, calibration slope, calibration-in-the-large and net",
+  "benefit had confidence intervals crossing zero. The previously highlighted increment",
+  "of approximately 0.004 (0.0041, 95% CI 0.0008 to 0.0088) refers to adding CTI to the",
+  "clinical base model, and the larger 0.0063 (0.0022 to 0.0114) refers to adding",
+  "CTI-ABSI to that same base model; neither answers whether the derivative improves",
+  "prognosis beyond CTI itself, and both are retained only as the legacy comparison.",
+  "Entering CTI and ABSI separately, with or without their prespecified product term,",
+  "gave near-identical differences in C-index (0.0021 in both cases), indicating no",
+  "detectable gain from multiplication beyond its components. Standalone discrimination",
+  "was modest (NHANES time-dependent AUCs of approximately 0.56-0.59 at 36, 60 and 120",
+  "months; the standalone AUCs in the Abstract are a separate estimand and must not be",
+  "compared directly). Integrated discrimination improvement was small and non-negative",
+  "in these CHARLS re-analyses (maximum 0.0136 for CTI-ABSI), with confidence intervals",
+  "crossing zero for most indices; the negative IDI values noted in the original",
+  "submission are not reproduced under the unified 8-year, IPCW-weighted and survey-",
+  "weighted validation procedure and are not carried over as a CHARLS finding. Rankings",
+  "were discrepant across metrics (CTI-ABSI had the highest C-index and IDI, CTI-WWI",
+  "the highest continuous NRI 0.2649, and CTI-BMI the largest increment beyond Base +",
+  "CTI of 0.0034 in the 11-index comparison); no single index was consistently",
+  "superior. Continuous NRI reflects small shifts in predicted risk and does not imply",
+  "that individuals crossed a clinically meaningful 'borderline zone'; that",
+  "interpretation has been removed. Differences in net benefit at thresholds of 2%, 5%,",
+  "8% and 10% were all within +/- 0.0015 with confidence intervals crossing zero, so no",
+  "consistent advantage over the comparator model was demonstrated; treat-all and",
+  "treat-none reference strategies were not estimated separately in this table and no",
+  "claim about them is made.",
   "",
   "Clinical role. CTI-ABSI is presented as a candidate marker rather than a validated",
   "superior tool. At present it would not alter management on its own: any proposed use",
@@ -700,6 +715,18 @@ foot <- c(
   "competing deaths are not applicable to this cohort and no competing-risk cumulative",
   "incidence is presented here. No imputed values were used.")
 writeLines(foot, file.path(SECTION_OUT, "Table_S_incremental_footnote_CHARLS.txt"))
+
+## ---- 12b. apparent 指标表（Comment 7 收尾补丁；不重跑 run_one / layerB）----
+## res$apparent 已在第 8 节算出，这里只补落盘，主分析流程保持原样。
+app_all <- data.frame(
+  Outcome = "all-cause",
+  Model   = rownames(res$apparent),
+  res$apparent,
+  check.names = FALSE)
+write.csv(app_all,
+          file.path(SECTION_OUT, "Table_S_model_metrics_apparent_CHARLS.csv"),
+          row.names = FALSE)
+cat("已写出 Table_S_model_metrics_apparent_CHARLS.csv（", nrow(app_all), "行）\n", sep = "")
 
 ## ---- 13. 自检 ----------------------------------------------------------------
 cat("\n===== 自检 =====\n")
@@ -714,7 +741,7 @@ cat("⑤ 层 A/B/NRI 均为层内 PSU 整群重抽样；NRI/IDI 仅重采样已�
 cat("⑥ 6 个增量模型用 coxph（与 NHANES 层 A 同构，保证 pred_prob 诊断闸门成立）；\n")
 cat("   主 Cox HR 为 svycoxph + robust SE，方法学表格需分两行标注\n")
 cat("⑦ CHARLS 仅全因死亡，竞争死亡不适用；心血管 CIF 仅 NHANES\n")
-cat("⑧ 连续 NRI 的 borderline-zone 解释已删除；ΔC / 负 IDI / modest AUC / 排序不一致已平衡陈述\n")
+cat("⑧ 连续 NRI 的 borderline-zone 解释已删除；两类参照分述、负 IDI 不复现、treat-all 不作断言已改齐\n")
 cat("⑨ ABSI 来源:", absi_src, "\n")
 cat("\n✅ 4 份 CSV + 1 份表注已写出到", normalizePath(SECTION_OUT), "\n")
 # =============================================================================

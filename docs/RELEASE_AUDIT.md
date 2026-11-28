@@ -98,6 +98,7 @@ empty `death` object.
 
 ## Items supplied at release time
 
-`<<REPOSITORY_URL>>`, `<<COMMIT_HASH>>` and `<<ZENODO_DOI>>` are intentionally
-unfilled. A local run with `CTI_DATA_DIR` set, plus an `renv.lock` snapshot,
-are the only remaining steps; see `PUBLISH_CHECKLIST.md`.
+The repository URL is stated in `DATA_AVAILABILITY.md` and
+`docs/METHODS_MAP.md`. A Zenodo DOI will be added to those files only after
+archiving. A local run with `CTI_DATA_DIR` set, plus an `renv.lock` snapshot,
+are the remaining steps; see `PUBLISH_CHECKLIST.md`.

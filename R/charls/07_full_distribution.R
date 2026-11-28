@@ -22,22 +22,10 @@ TIME<-"time_years"; EVENT<-"event"; WCOL<-"W_bio_weight2"
 PSU<-"COMM7"; STRA<-"STRATA"
 EXPECTED<-list(N=5295,Deaths=589,PY=46028.8)
 
-## ★ 填这里：已发表 CHARLS Model 3 的 12 个 per-1-SD HR，名字必须与 EXP12 完全一致
-PRIMARY_HR <- c(
-  CTI      = 1.259,   # ← 换成你稿子里的真实值；下面 11 个同理
-  CTI_BMI  = 0.970,
-  CTI_WC   = 1.156,
-  CTI_WHtR = 1.186,
-  CTI_ABSI = 1.373,
-  CTI_RFM  = 1.224,
-  CTI_BRI  = 1.110,
-  CTI_LAP  = 0.954,
-  CTI_VAI  = 1.101,
-  CTI_BFP  = 1.054,
-  CTI_CVAI = 1.209,
-  CTI_WWI  = 1.354
-)
-## ↑ 上面这组是我用你 CSV 里 HR_winsorised 占位的，仅示范格式，务必换成已发表值
+## Published per-1-SD HRs are not hard-coded here.
+## NULL => full-vs-winsorised internal comparison only;
+## the COV3 reproduction check is skipped in this mode.
+PRIMARY_HR <- NULL
 stopifnot(all(EXP12 %in% names(PRIMARY_HR)))   ## 名字对不上会白跑，先拦住
 
 COV3_OVERRIDE<-NULL
@@ -249,8 +237,7 @@ res<-do.call(rbind,lapply(EXP12,function(ex){
   hp<-if(!is.null(PRIMARY_HR)&&ex%in%names(PRIMARY_HR))PRIMARY_HR[[ex]] else b["HR"]
   data.frame(Cohort="CHARLS",Exposure=ex,N=audit$N[2],Deaths=audit$Deaths[2],
              HR_full=round(a["HR"],3),CI_low=round(a["lo"],3),CI_high=round(a["hi"],3),P=signif(a["P"],3),
-             HR_winsorised=round(b["HR"],3),dHR_pct=if(is.finite(hp))round(100*(a["HR"]-hp)/hp,1) else NA_real_,
-             Direction_consistent=if(is.finite(hp))sign(a["HR"]-1)==sign(hp-1) else NA,
+              HR_winsorised=round(b["HR"],3),
              stringsAsFactors=FALSE)}))
 ## ===== 8. 落盘 =====
 write.csv(res,   file.path(OUT,"full_distribution_CHARLS.csv"), row.names=FALSE)
@@ -276,9 +263,6 @@ if (!is.null(PRIMARY_HR)) {
 
 ## ===== 8''. 完成输出 =====
 cat("\n[完成]\n")
-print(res[,c("Exposure","HR_full","CI_low","CI_high","P","HR_winsorised",
-             "dHR_pct","Direction_consistent")], row.names=FALSE)
-cat(sprintf("[摘要] 方向一致 %d/12 | |ΔHR| 中位数 %.1f%%\n",
-            sum(res$Direction_consistent,na.rm=TRUE),
-            median(abs(res$dHR_pct),na.rm=TRUE)))
+print(res[,c("Exposure","HR_full","CI_low","CI_high","P","HR_winsorised")], row.names=FALSE)
+cat("[摘要] full vs winsorised 并列完成；派生差值列按定稿不呈现。\n")
 

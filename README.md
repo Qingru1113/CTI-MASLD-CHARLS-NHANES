@@ -114,7 +114,7 @@ the journal or institution, replace `LICENSE` before publishing.
 
 ## Release status
 
-`docs/RELEASE_AUDIT.md` records the machine-checked release audit. The only
-items that must be supplied outside this repository are the repository URL,
-the commit hash and (if archived) the Zenodo DOI; `DATA_AVAILABILITY.md`
-contains clearly marked fields for these.
+`docs/RELEASE_AUDIT.md` records the machine-checked release audit. The
+repository URL is given in `DATA_AVAILABILITY.md` and `docs/METHODS_MAP.md`;
+a Zenodo DOI will be added after archiving. See `PUBLISH_CHECKLIST.md` for the
+release steps.

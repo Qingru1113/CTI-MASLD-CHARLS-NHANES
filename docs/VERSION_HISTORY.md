@@ -29,7 +29,7 @@ unambiguous.
   eight cycles contribute participants. The 2011–2012 and 2013–2014 labels
   correspond to two physical-activity questionnaire files read for
   completeness; CRP was not released for those cycles.
-- The heterogeneity audit anchor `CTI_ABSI = 1.373` is the full-distribution
+- The heterogeneity audit anchor a historical full-distribution
   audit value, not the published main-Cox HR of 1.380; the gate tolerance is
   0.02. The NHANES anchor 1.289 reproduces the published estimate.
 - Generated CSV names do not carry manuscript table numbers; see

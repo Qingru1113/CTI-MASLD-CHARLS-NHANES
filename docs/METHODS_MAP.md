@@ -37,7 +37,7 @@ been relabelled with an invented table number**.
 ## Response-to-reviewer text (comment 6)
 
 > We have made a frozen set of analytic scripts available at
-> <<REPOSITORY_URL>> (commit <<COMMIT_HASH>>). A single entry point
+> https://github.com/Qingru1113/CTI-MASLD-CHARLS-NHANES. A single entry point
 > (`run_all.R`) reconstructs both analytic cohorts from the public NHANES,
 > NCHS 2019 Public-Use Linked Mortality File and CHARLS source files. The
 > repository is organised by the six requested categories: case definition,

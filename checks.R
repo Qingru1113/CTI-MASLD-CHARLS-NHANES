@@ -48,7 +48,7 @@ chk("HKSJ critical value t(0.975, df=1) = 12.706", abs(qt(0.975, df=1) - 12.706)
 chk("common raw-unit Delta is the geometric mean of the two cohort SDs",
     abs(sqrt(0.4*0.9) - sqrt(0.36)) < 1e-12)
 cat("k=2: the Q-test P value is not evidence of homogeneity or transportability.\n")
-cat("CHARLS full-distribution audit anchor CTI_ABSI=1.373; published main-Cox HR=1.380; gate tolerance 0.02.\n")
+cat("Historical placeholder anchors were removed; verify CHARLS CTI / CTI-ABSI against published Model 3 after a local rerun.\n")
 
 cat("\n=== observed numeric checks ===\n")
 if (!dir.exists(DATA_DIR)) {

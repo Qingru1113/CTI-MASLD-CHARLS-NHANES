@@ -540,12 +540,12 @@ cat("[提交版绘图开关] 第二段 _final2 脚本写死：CURVE_STYLE <- \"n
 
 ###############################################################################
 # Comment 8 · 校准图【final版 v2】—— 只读两个已交付 CSV，不重跑 bootstrap
-# v2 相对 _final 版只改一处：橙线默认画满全轴（CURVE_RANGE="full"），
-#   解决"橙线只有中间一小段、两端悬空"的观感；灰虚线仍置顶可见。
-# 两个开关：
-#   CURVE_STYLE = "slope"(默认) / "line" / "none"(最保守，无自证曲线)
-#   CURVE_RANGE = "full"(默认) / "observed"(回到只画数据范围)
-#   ※ CURVE_STYLE="line" 时 CURVE_RANGE 不起作用（geom_line 只连 10 个点）
+# 提交版（定稿）：CURVE_STYLE 写死 "none"，只留点 + bootstrap 误差棒 + 对角虚线，
+#   不叠加任何模型导出曲线（旧橙线混用了 offset 模型截距与自由斜率系数）。
+#   图注用 NHANES_calibration_figure_legend_v3.txt；*_final2.png 为交付版。
+# 历史开关（留作对照，不要改回）：
+#   CURVE_STYLE = "slope" / "line" / "none"
+#   CURVE_RANGE = "full" / "observed"（仅 slope 时生效）
 ###############################################################################
 
 library(ggplot2)
@@ -555,7 +555,7 @@ library(grid)
 IN_DIR      <- "NHANES_calibration_out"
 SECTION_OUT <- file.path(OUT_DIR, "nhanes_calibration_out")
 SUFFIX      <- "_final2"       # 想覆盖 _final 图就改成 "_final"
-CURVE_STYLE <- "slope"
+CURVE_STYLE <- "none"   # ★ 定稿：无叠加校准曲线
 CURVE_RANGE <- "full"
 FIG_W <- 4.2; FIG_H <- 4.2
 EXPORT_TIFF <- TRUE; EXPORT_PDF <- TRUE; EXPORT_PNG <- TRUE
@@ -654,6 +654,21 @@ for (q in spec) {
   make_plot(d, mm, q$label, sprintf("NHANES_Calibration_%s_%dm", q$tag, hz))
 }
 
+## 交付版图件清单（定稿要求 figure_manifest_NHANES.csv 随图交）
+figure_manifest <- bind_rows(lapply(spec, function(q) {
+  d  <- b[b$Outcome == q$label, ]
+  hz <- unique(d$`Horizon (months)`)[1]
+  stem <- sprintf("NHANES_Calibration_%s_%dm_final2", q$tag, hz)
+  data.frame(
+    Cohort = "NHANES", Outcome = q$label,
+    Horizon_months = hz, Stem = stem,
+    File_png = paste0(stem, ".png"),
+    Curve_style = CURVE_STYLE, Figure = "Fig. S[#] (2 panels)",
+    stringsAsFactors = FALSE)
+}))
+write.csv(figure_manifest, fo("figure_manifest_NHANES.csv"), row.names = FALSE)
+cat("[交付清单] figure_manifest_NHANES.csv:", nrow(figure_manifest), "行\n")
+
 ## ===== 直接抄进 Figure legend =====
 cat("\n", strrep("=", 62), "\n", sep = "")
 cat("Figure legend（按当前开关打印）：\n\n")
@@ -680,8 +695,8 @@ cat("Whether an interval crosses the diagonal is an informal visual check across
 cat("correlated bins without multiplicity adjustment and does not constitute a formal\n")
 cat("test; calibration was assessed by calibration-in-the-large, slope and Brier score.\n")
 cat(strrep("=", 62), "\n")
-cat("提示：若不想出现任何'自证'曲线，把 CURVE_STYLE 改成 'none' 重跑，\n")
-cat("      只留点 + 误差棒 + 对角虚线，同样是一张合规的 calibration plot。\n")
+cat("提示：CURVE_STYLE 已按定稿写死 'none'；如需对照旧橙线版，另存副本后手动切换。\n")
+cat("      当前仅留点 + 误差棒 + 对角虚线，为两队列同构的提交版画法。\n")
 ###############################################################################
 # Reviewer 1 / Comment 8 · NHANES development —— survey-weighted 双轨改造版
 #
@@ -731,7 +746,7 @@ T_MAIN            <- 120
 PB_INLINE         <- TRUE
 RESET_CACHE       <- TRUE       # ★ 改了权重/重抽样方式，必须强制失效缓存
 
-USE_SURVEY_WEIGHTS <- FALSE     # ★ FALSE = 原版纯 IPCW；TRUE = w_adj × IPCW
+USE_SURVEY_WEIGHTS <- TRUE      # ★ 定稿 Option B：输出 *_svy 七份终版表；FALSE 轨仅留档
 WEIGHT_COL         <- "w_adj"  # 与基线表 svydesign(weights = ~w_adj) 同一列
 PSU_COL            <- "SDMVPSU"
 STRATA_COL         <- "SDMVSTRA"
@@ -2059,8 +2074,7 @@ res<-do.call(rbind,lapply(EXP12,function(ex){
   data.frame(Cohort="NHANES",Exposure=ex,N=audit$N[2],Deaths=audit$Deaths[2],
              HR_full=round(a["HR"],3),CI_low=round(a["lo"],3),CI_high=round(a["hi"],3),P=signif(a["P"],3),
              HR_winsorised=round(b["HR"],3),HR_primary_input=round(hp,3),
-             dHR_pct=if(is.finite(hp))round(100*(a["HR"]-hp)/hp,1) else NA_real_,
-             Direction_consistent=if(is.finite(hp))sign(a["HR"]-1)==sign(hp-1) else NA,
+
              stringsAsFactors=FALSE)}))
 write.csv(res, file.path(OUT,"full_distribution_NHANES.csv"),row.names=FALSE)
 write.csv(audit,file.path(OUT,"full_distribution_NHANES_audit.csv"),row.names=FALSE)
